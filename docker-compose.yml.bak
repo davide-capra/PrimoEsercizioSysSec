@@ -1,0 +1,15 @@
+version: '3.7'
+services:
+  tomcat:
+    image: tomcat:9.0.98-jdk11
+    container_name: tomcat_vuln
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./webapp/:/usr/local/tomcat/webapps/ROOT/uploads
+      - ./tomcat_conf/server.xml:/usr/local/tomcat/conf/server.xml:ro
+      - ./session_store:/usr/local/tomcat/sessions
+      - ./uploads_test_sensitive:/usr/local/tomcat/webapps/ROOT/uploads_test_sensitive
+    environment:
+      - CATALINA_OPTS=-Djava.security.egd=file:/dev/./urandom
+    restart: unless-stopped

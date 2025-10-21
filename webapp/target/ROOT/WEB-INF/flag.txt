@@ -1,0 +1,1 @@
+FLAG{CTF_davide_tomcat_2025_24813}

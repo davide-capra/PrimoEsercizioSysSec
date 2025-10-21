@@ -1,0 +1,25 @@
+<!-- server.xml: estratto per laboratorio.
+     Sostituisci con server.xml completo se necessario.
+     Questo estratto mostra come abilitare la PersistentManager (session persistence su FS).
+-->
+<Server port="8005" shutdown="SHUTDOWN">
+  <Service name="Catalina">
+    <Connector port="8080" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               redirectPort="8443" />
+    <Engine name="Catalina" defaultHost="localhost">
+      <Host name="localhost"  appBase="webapps"
+            unpackWARs="true" autoDeploy="true">
+
+        <Context path="" docBase="${catalina.base}/webapps/ROOT" reloadable="true">
+          <!-- Abilita session persistence su filesystem (FileStore) -->
+          <Manager className="org.apache.catalina.session.PersistentManager" maxIdleSwap="30">
+            <Store className="org.apache.catalina.session.FileStore" directory="${catalina.base}/sessions"/>
+          </Manager>
+          <!-- Nota: il DefaultServlet sarà configurato nella webapp/web.xml per forzare readonly=false -->
+        </Context>
+
+      </Host>
+    </Engine>
+  </Service>
+</Server>
